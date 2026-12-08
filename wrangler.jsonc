@@ -1,0 +1,22 @@
+{
+  // Despliegue en Cloudflare Workers (solo archivos estáticos, sin código de servidor).
+  // Con este archivo, `npx wrangler deploy` ya no hace la autoconfiguración en cada build.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "agencia-viajes",
+  "compatibility_date": "2026-12-03",
+  // `wrangler deploy` compila antes de subir. VITE_SITE_URL debe estar definida
+  // como variable de compilación en Cloudflare (Settings > Build > Variables and secrets).
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./dist",
+    // Web multipágina: las rutas inexistentes devuelven dist/404.html con estado 404 (no es una SPA).
+    "not_found_handling": "404-page",
+    // /contacto/ sirve contacto/index.html y /contacto redirige a /contacto/ (igual que trailingSlash en Vercel).
+    "html_handling": "auto-trailing-slash"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

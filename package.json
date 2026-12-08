@@ -4,13 +4,17 @@
   "private": true,
   "type": "module",
   "description": "Web de agencia de viajes (diseño de Google Stitch convertido a sitio estático optimizado)",
-  "engines": { "node": ">=18.18" },
+  "engines": {
+    "node": ">=18.18"
+  },
   "scripts": {
     "dev": "vite",
     "images": "node scripts/images.mjs",
     "build": "node scripts/images.mjs --if-missing && vite build && node scripts/verify-dist.mjs dist",
     "preview": "vite preview",
-    "check:launch": "node scripts/verify-dist.mjs dist --strict"
+    "check:launch": "node scripts/verify-dist.mjs dist --strict",
+    "deploy": "wrangler deploy",
+    "preview:cf": "wrangler dev"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.1.0",
@@ -22,6 +26,7 @@
     "postcss": "^8.4.49",
     "sharp": "^0.33.5",
     "tailwindcss": "^3.4.17",
-    "vite": "^6.0.0"
+    "vite": "^6.0.0",
+    "wrangler": "^4.171.1"
   }
 }
