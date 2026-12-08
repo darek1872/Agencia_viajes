@@ -47,6 +47,7 @@ Si usas un servicio de formularios distinto de Formspree/Web3Forms, añade su do
 Es un sitio estático: publica la carpeta `dist/`. Define `VITE_SITE_URL` y `VITE_FORM_ENDPOINT` **en el panel del proveedor** (build command: `npm run build`, que ya genera las imágenes si faltan; output: `dist`).
 
 **Netlify / Cloudflare Pages:** conecta el repositorio; `public/_headers` aplica cabeceras y caché. Sirven `404.html` con estado 404 automáticamente (no actives el "SPA fallback").
+**Cloudflare Workers (Workers Builds):** `wrangler.jsonc` ya define el despliegue (solo archivos estáticos de `dist/`, `404.html` con estado 404 y barra final en las URL). Comando de despliegue: `npx wrangler deploy` (compila con `npm run build` antes de subir; no hace falta comando de build aparte). `VITE_SITE_URL` toma por defecto `https://agencia-viajes.darekbrv.workers.dev` de `.env.production`; cuando haya dominio propio, cámbiala ahí o defínela en *Workers > agencia-viajes > Settings > Build > Variables and secrets* (tiene prioridad). Añade también `VITE_FORM_ENDPOINT` en ese panel. En local: `npm run deploy`.
 **Vercel:** framework "Vite"; `vercel.json` incluye cabeceras y `trailingSlash`. `404.html` se sirve con 404.
 **Apache/cPanel:** sube el contenido de `dist/`; `public/.htaccess` (copiado a `dist/`) fuerza HTTPS, un único host y `ErrorDocument 404`. Edita el dominio dentro del archivo.
 
